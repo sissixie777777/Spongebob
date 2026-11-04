@@ -114,8 +114,27 @@ void controllerTests(bool dc) {
   app.update(2050, 1, true, 0, false); assert(app.fault() == Fault::None);
   app.update(2100, 1, true, 500, false); assert(app.fault() == Fault::AirSensor);
 }
+void dcTargetPauseTests() {
+  Config c;
+  c.servo = false; c.hallCount = 5; c.warmupMs = 0;
+  Controller app(c);
+  app.begin(0);
+  app.update(20, 0, false, 0);
+  assert(app.dcDriveDirection() == -1);
+  app.update(21, 1, false, 0);
+  assert(app.dcDriveDirection() == 0 && !app.eye().homed());
+  app.update(40, 0, false, 0);
+  assert(app.dcDriveDirection() == -1 && !app.eye().homed());
+  app.update(41, 1, false, 0);
+  app.update(61, 1, true, 1100);
+  assert(app.eye().homed() && app.eye().target() == 2 && app.dcDriveDirection() == 1);
+  app.update(70, 2, false, 0);
+  assert(app.dcDriveDirection() == 0 && app.eye().moving());
+  app.update(90, 2, false, 0);
+  assert(app.dcDriveDirection() == 0 && !app.eye().moving() && app.eye().position() == 2);
+}
 int main() {
   airTests(); levels(); vibrations(); halls(); eyeTests();
-  controllerTests(false); controllerTests(true);
+  controllerTests(false); controllerTests(true); dcTargetPauseTests();
   std::puts("PASS: timing, rollover, hysteresis, levels, pulses, Hall feedback, homing, timeout, recovery, fault retry (Nano + XIAO)");
 }

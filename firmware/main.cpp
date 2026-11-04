@@ -13,6 +13,7 @@ const uint8_t EYE_IN1 = D6, EYE_IN2 = D7, EYE_EN = D8, VIB_PIN = D9;
 const uint16_t ADC_MAX = 4095;
 const bool DC_REVERSED = false;
 const uint8_t MOTOR_PWM = 140;
+int8_t appliedDirection = 0;
 #else
 const uint8_t MQ_PIN = A0;
 const uint8_t HALL_PINS[] = {2, 3, 4};
@@ -39,15 +40,22 @@ const __FlashStringHelper* stateName(State s) {
 void applyOutputs() {
   digitalWrite(VIB_PIN, controller.vibrationOn() ? HIGH : LOW);
 #ifdef SPONGE_XIAO
-  const int8_t direction = controller.inhibited() ? 0 : controller.eye().direction();
+  const int8_t direction = controller.dcDriveDirection();
+  if (direction == appliedDirection) return;
+  // Keep PWM running between updates; toggling it every loop starves the motor.
   analogWrite(EYE_EN, 0);
   const bool forward = (direction > 0) != DC_REVERSED;
   digitalWrite(EYE_IN1, direction && forward ? HIGH : LOW);
   digitalWrite(EYE_IN2, direction && !forward ? HIGH : LOW);
   if (direction) analogWrite(EYE_EN, MOTOR_PWM);
+  appliedDirection = direction;
 #else
   if (controller.inhibited()) {
-    if (eyelid.attached()) eyelid.detach();
+    if (eyelid.attached()) {
+      eyelid.detach();
+      // Servo::detach may run mid-pulse and leave its output HIGH.
+      digitalWrite(SERVO_PIN, LOW);
+    }
   } else {
     eyelid.write(controller.eye().angle());
     if (!eyelid.attached()) eyelid.attach(SERVO_PIN);

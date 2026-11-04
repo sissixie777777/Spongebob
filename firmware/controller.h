@@ -161,15 +161,16 @@ class Controller {
   void begin(uint32_t now, uint8_t initialMask = 0) {
     boot_ = now; state_ = State::Warmup; fault_ = Fault::None;
     halls_ = HallFilter();
-    air_.reset(); vibration_.stop(); eye_.begin(now, decodeHall(initialMask, c_.hallCount));
+    rawHall_ = decodeHall(initialMask, c_.hallCount);
+    air_.reset(); vibration_.stop(); eye_.begin(now, rawHall_);
     blink_ = 0; vibrationOn_ = false; inhibited_ = false;
   }
   void update(uint32_t now, uint8_t hallMask, bool sampleReady, uint16_t index,
               bool sampleValid = true) {
-    const int8_t raw = decodeHall(hallMask, c_.hallCount);
-    const int8_t hall = halls_.update(now, raw, c_.hallDebounceMs);
+    rawHall_ = decodeHall(hallMask, c_.hallCount);
+    const int8_t hall = halls_.update(now, rawHall_, c_.hallDebounceMs);
     // Never power an actuator into an un-debounced contradictory reading.
-    inhibited_ = raw < 0 || elapsed(now, boot_) < c_.hallDebounceMs;
+    inhibited_ = rawHall_ < 0 || elapsed(now, boot_) < c_.hallDebounceMs;
     eye_.update(now, hall);
     if (eye_.fault() != Fault::None) fail(eye_.fault());
     // MQ135 may be near a rail during heater warm-up. Diagnose it after
@@ -214,6 +215,12 @@ class Controller {
   const Eye& eye() const { return eye_; }
   bool vibrationOn() const { return vibrationOn_; }
   bool inhibited() const { return inhibited_ || fault_ != Fault::None; }
+  // Pause the DC motor as soon as the target goes active, so it cannot drive
+  // past a narrow magnet before debounce confirms arrival. A brief pulse
+  // never completes the move: if it disappears, the motor resumes searching.
+  int8_t dcDriveDirection() const {
+    return inhibited() || rawHall_ == eye_.target() ? 0 : eye_.direction();
+  }
  private:
   const Config& c_;
   AirMonitor air_;
@@ -223,6 +230,7 @@ class Controller {
   State state_ = State::Warmup;
   Fault fault_ = Fault::None;
   bool vibrationOn_ = false, inhibited_ = false;
+  int8_t rawHall_ = 0;
   uint8_t blink_ = 0;
   uint32_t boot_ = 0, blinkAt_ = 0;
 };
