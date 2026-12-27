@@ -75,6 +75,13 @@ void printStatus(uint32_t now) {
   Serial.print(F(" vibration=")); Serial.print(controller.vibrationOn());
   Serial.print(F(" fault=")); Serial.println(static_cast<uint8_t>(controller.fault()));
 }
+uint8_t readHallMask() {
+  if (!config.usesHalls()) return 0;
+  uint8_t mask = 0;
+  for (uint8_t i = 0; i < config.hallCount; ++i)
+    if (digitalRead(HALL_PINS[i]) == LOW) mask |= 1U << i;
+  return mask;
+}
 void setup() {
   digitalWrite(VIB_PIN, LOW); pinMode(VIB_PIN, OUTPUT);
 #ifdef SPONGE_XIAO
@@ -83,7 +90,9 @@ void setup() {
   digitalWrite(EYE_IN2, LOW); pinMode(EYE_IN2, OUTPUT);
   analogReadResolution(12);
 #endif
-  for (uint8_t i = 0; i < config.hallCount; ++i) pinMode(HALL_PINS[i], INPUT_PULLUP);
+  if (config.usesHalls()) {
+    for (uint8_t i = 0; i < config.hallCount; ++i) pinMode(HALL_PINS[i], INPUT_PULLUP);
+  }
   pinMode(MQ_PIN, INPUT);
   Serial.begin(115200);
   Serial.println(F("Drowsy Sponge: relative air index, NOT CO2 ppm"));
@@ -91,15 +100,13 @@ void setup() {
   Serial.println(F("DEMO: warmup 5s, alert 30s, repeat 10s"));
 #endif
   Serial.println(F("Commands: s=status; r=retry fault after mechanical inspection"));
-  for (uint8_t i = 0; i < config.hallCount; ++i)
-    if (digitalRead(HALL_PINS[i]) == LOW) hallMask |= 1U << i;
+  if (!config.usesHalls()) Serial.println(F("Servo angle mode: Hall disabled, position is commanded"));
+  hallMask = readHallMask();
   controller.begin(millis(), hallMask);
 }
 void loop() {
   const uint32_t now = millis();
-  hallMask = 0;
-  for (uint8_t i = 0; i < config.hallCount; ++i)
-    if (digitalRead(HALL_PINS[i]) == LOW) hallMask |= 1U << i;
+  hallMask = readHallMask();
   const bool sampleReady = firstSample || elapsed(now, sampleAt) >= SAMPLE_MS;
   bool valid = true;
   if (sampleReady) {

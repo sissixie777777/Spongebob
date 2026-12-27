@@ -61,7 +61,27 @@ void halls() {
 }
 void eyeTests() {
   Config c;
+  c.servoHallFeedback = true;
   Eye e(c);
+  e.begin(0, 2);
+  assert(e.angle() == 140);
+  e.begin(0, 1);
+  assert(e.angle() == 170);
+  e.update(0, 1);
+  e.request(2, 1);
+  for (uint32_t now = 20; now <= 640; now += 20) e.update(now, 0);
+  assert(e.angle() == 140 && e.moving());
+  e.update(660, 2);
+  assert(e.position() == 2 && !e.moving());
+  e.request(3, 670);
+  for (uint32_t now = 680; now <= 2000; now += 20) e.update(now, 0);
+  assert(e.angle() == 75);
+  e.update(2020, 3);
+  e.request(2, 2030);
+  for (uint32_t now = 2040; now <= 3600; now += 20) e.update(now, 0);
+  assert(e.angle() == 140 && e.moving());
+  e.update(5030, 0);
+  assert(e.fault() == Fault::MotionTimeout);
   e.begin(0, 1); assert(e.angle() == c.servoOpen);
   e.update(0, 1); assert(e.homed() && !e.moving());
   e.request(3, 1); assert(e.direction() == 1);
@@ -87,6 +107,7 @@ void eyeTests() {
 }
 void controllerTests(bool dc) {
   Config c; c.servo = !dc; c.hallCount = dc ? 5 : 3;
+  c.servoHallFeedback = true;
   c.warmupMs = 100; c.highDurationMs = 1000; c.repeatMs = 5000;
   Controller app(c);
   app.begin(0, 1);
@@ -133,7 +154,86 @@ void dcTargetPauseTests() {
   app.update(90, 2, false, 0);
   assert(app.dcDriveDirection() == 0 && !app.eye().moving() && app.eye().position() == 2);
 }
+void nanoThresholdTests() {
+  Config c = defaultConfig();
+  AirMonitor a(c);
+  a.update(0, 700); assert(!a.high() && a.level() == 1);
+  a.update(1, 799); assert(!a.high() && a.level() == 1);
+  a.update(2, 800); assert(a.high() && a.level() == 2);
+  a.update(3, 899); assert(a.level() == 2);
+  a.update(4, 900); assert(a.level() == 3);
+  a.update(5, 860); assert(a.level() == 3);
+  a.update(6, 859); assert(a.level() == 2);
+  a.update(7, 760); assert(a.level() == 2);
+  a.update(8, 759); assert(a.high() && a.level() == 1);
+  a.update(1800001, 701); assert(!a.triggered());
+  a.update(1800002, 701); assert(a.triggered());
+  a.update(1800003, 700); assert(!a.high() && !a.alert());
+}
+// Replay filtered indices with the production Nano configuration and a simulated clock.
+void nanoSequenceTests() {
+  const Config c = defaultConfig();
+  assert(c.warmupMs == 180000 && c.highDurationMs == 1800000 && c.repeatMs == 600000);
+  Controller app(c);
+  app.begin(0);
+  app.update(1000, 0, true, 918);
+  assert(app.state() == State::Warmup && app.eye().angle() == 170);
+  const uint16_t indices[] = {700, 800, 900, 859, 759, 700};
+  const int angles[] = {170, 140, 75, 140, 170, 170};
+  uint32_t now = c.warmupMs;
+  for (unsigned i = 0; i < sizeof(indices) / sizeof(indices[0]); ++i) {
+    for (unsigned step = 0; step < 100; ++step, now += 20)
+      app.update(now, 0, step % 5 == 0, indices[i]);
+    assert(!app.eye().moving() && app.eye().angle() == angles[i]);
+    assert(app.state() == ((i == 0 || i == 5) ? State::Normal : State::HighAirTiming));
+    assert(!app.vibrationOn());
+  }
+  AirMonitor air(c);
+  air.update(0, 800);
+  air.update(1799999, 800); assert(!air.triggered());
+  air.update(1800000, 800); assert(air.triggered());
+  air.update(2399999, 800); assert(!air.triggered());
+  air.update(2400000, 800); assert(air.triggered());
+  air.update(2400001, 700); assert(!air.alert() && !air.high());
+}
+void angleOnlyTests() {
+  Config c = defaultConfig();
+  assert(c.servo && !c.usesHalls());
+  c.warmupMs = 4000;
+  c.highDurationMs = 6000;
+  Controller app(c);
+  app.begin(0, 7);
+  const Eye& eye = app.eye();
+  assert(eye.homed() && !eye.moving() && eye.angle() == 170);
+  auto advance = [&](uint32_t from, uint32_t until, uint16_t index) {
+    for (uint32_t t = from; t <= until; t += 20) {
+      app.update(t, t < 4000 ? 0 : 7, true, index);
+      assert(!app.inhibited() && app.fault() == Fault::None);
+    }
+  };
+  advance(0, 4000, 850);
+  assert(eye.target() == 2 && eye.moving());
+  advance(4020, 4600, 850);
+  assert(eye.position() == 2 && eye.angle() == 140 && !eye.moving());
+  advance(4620, 6000, 1500);
+  assert(eye.position() == 3 && eye.angle() == 75 && !eye.moving());
+  advance(6020, 10000, 850);
+  assert(app.vibrationOn() && eye.target() == 3);
+  advance(10020, 11300, 850);
+  assert(eye.angle() == 75);
+  advance(11320, 13500, 850);
+  assert(eye.angle() == 170);
+  advance(13520, 14400, 850);
+  assert(eye.angle() == 140 && !eye.moving());
+  advance(14420, 14800, 1500);
+  assert(eye.moving() && eye.angle() < 140);
+  advance(14820, 16000, 700);
+  assert(eye.angle() == 170 && app.state() == State::Normal);
+  app.update(16020, 0, true, 0, false);
+  assert(app.fault() == Fault::AirSensor && app.inhibited());
+}
 int main() {
+  nanoThresholdTests(); nanoSequenceTests(); angleOnlyTests();
   airTests(); levels(); vibrations(); halls(); eyeTests();
   controllerTests(false); controllerTests(true); dcTargetPauseTests();
   std::puts("PASS: timing, rollover, hysteresis, levels, pulses, Hall feedback, homing, timeout, recovery, fault retry (Nano + XIAO)");

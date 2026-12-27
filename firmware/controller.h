@@ -47,7 +47,7 @@ class AirMonitor {
     }
     if (!high_) return;
     uint8_t desired = 1;
-    // Three purchased sensors represent open / half / closed.
+    // The Nano has three levels. XIAO uses all five.
     for (uint8_t i = 1; i < c_.hallCount; ++i) {
       const uint8_t index = c_.hallCount == 3 ? (i - 1) * 2 : i - 1;
       uint16_t threshold = c_.levelThresholds[index];
@@ -92,18 +92,31 @@ class Eye {
   void begin(uint32_t now, int8_t initialHall = 0) {
     fault_ = Fault::None; homed_ = false; moving_ = true;
     target_ = 1; position_ = 0; direction_ = -1; lastHall_ = 0; started_ = stepAt_ = now;
+    if (!c_.usesHalls()) {
+      angle_ = c_.servoOpen;
+      position_ = target_;
+      homed_ = true;
+      moving_ = false;
+      direction_ = 0;
+      return;
+    }
     // At startup an SG90's absolute angle is unknown; use a conservative
     // midpoint command, then walk toward the open endpoint with Hall feedback.
     angle_ = (c_.servoOpen + c_.servoClosed) / 2;
-    if (initialHall > 0) angle_ = static_cast<uint8_t>(
-      c_.servoOpen + (static_cast<int>(c_.servoClosed) - c_.servoOpen) *
-      (initialHall - 1) / (c_.hallCount - 1));
-    if (initialHall > 0) position_ = initialHall;
+    if (initialHall > 0) {
+      angle_ = nominalAngle(initialHall);
+      position_ = initialHall;
+    }
   }
   void request(uint8_t target, uint32_t now) {
     if (fault_ != Fault::None || !homed_ || target < 1 || target > c_.hallCount) return;
     if (target == target_) return;
     target_ = target;
+    if (!c_.usesHalls()) {
+      moving_ = angle_ != nominalAngle(target_);
+      if (!moving_) position_ = target_;
+      return;
+    }
     // Keep the original timeout budget when retargeting an in-flight move.
     if (!moving_) {
       if (position_ == target_) return;
@@ -113,6 +126,17 @@ class Eye {
   }
   void update(uint32_t now, int8_t hall) {
     if (fault_ != Fault::None) return;
+    if (!c_.usesHalls()) {
+      if (!moving_ || elapsed(now, stepAt_) < c_.servoStepMs) return;
+      stepAt_ = now;
+      const int goal = nominalAngle(target_);
+      stepServo(goal, goal > angle_ ? 1 : -1);
+      if (angle_ == goal) {
+        position_ = target_; // Last completed servo command, not physical feedback.
+        moving_ = false;
+      }
+      return;
+    }
     if (hall < 0) { fail(Fault::HallConflict); return; }
     if (hall > 0) {
       if (moving_ && lastHall_ &&
@@ -130,12 +154,8 @@ class Eye {
     if (c_.servo && elapsed(now, stepAt_) >= c_.servoStepMs) {
       stepAt_ = now;
       const int sign = c_.servoClosed > c_.servoOpen ? 1 : -1;
-      int next = angle_ + sign * direction_ * c_.servoStep;
-      const int lo = c_.servoOpen < c_.servoClosed ? c_.servoOpen : c_.servoClosed;
-      const int hi = c_.servoOpen > c_.servoClosed ? c_.servoOpen : c_.servoClosed;
-      if (next < lo) next = lo;
-      if (next > hi) next = hi;
-      angle_ = static_cast<uint8_t>(next);
+      // At the calibrated limit, wait for Hall confirmation or the motion timeout.
+      stepServo(nominalAngle(target_), sign * direction_);
     }
   }
   void fail(Fault reason) { fault_ = reason; moving_ = false; direction_ = 0; }
@@ -147,6 +167,23 @@ class Eye {
   int8_t direction() const { return direction_; }
   Fault fault() const { return fault_; }
  private:
+  void stepServo(int goal, int direction) {
+    const int remaining = (goal - angle_) * direction;
+    if (remaining <= 0) return;
+    const int step = remaining < c_.servoStep ? remaining : c_.servoStep;
+    angle_ += direction * step;
+  }
+
+  uint8_t nominalAngle(uint8_t position) const {
+    if (c_.servo && c_.hallCount == 3 && position == 2) {
+      const int half = c_.servoHalfOpen;
+      if ((c_.servoOpen < half && half < c_.servoClosed) ||
+          (c_.servoClosed < half && half < c_.servoOpen)) return half;
+    }
+    return c_.servoOpen + (static_cast<int>(c_.servoClosed) - c_.servoOpen) *
+        (position - 1) / (c_.hallCount - 1);
+  }
+
   const Config& c_;
   Fault fault_ = Fault::None;
   bool homed_ = false, moving_ = false;
@@ -161,16 +198,18 @@ class Controller {
   void begin(uint32_t now, uint8_t initialMask = 0) {
     boot_ = now; state_ = State::Warmup; fault_ = Fault::None;
     halls_ = HallFilter();
-    rawHall_ = decodeHall(initialMask, c_.hallCount);
+    rawHall_ = c_.usesHalls() ? decodeHall(initialMask, c_.hallCount) : 0;
     air_.reset(); vibration_.stop(); eye_.begin(now, rawHall_);
     blink_ = 0; vibrationOn_ = false; inhibited_ = false;
   }
   void update(uint32_t now, uint8_t hallMask, bool sampleReady, uint16_t index,
               bool sampleValid = true) {
-    rawHall_ = decodeHall(hallMask, c_.hallCount);
-    const int8_t hall = halls_.update(now, rawHall_, c_.hallDebounceMs);
-    // Never power an actuator into an un-debounced contradictory reading.
-    inhibited_ = rawHall_ < 0 || elapsed(now, boot_) < c_.hallDebounceMs;
+    int8_t hall = 0;
+    if (c_.usesHalls()) {
+      rawHall_ = decodeHall(hallMask, c_.hallCount);
+      hall = halls_.update(now, rawHall_, c_.hallDebounceMs);
+      inhibited_ = rawHall_ < 0 || elapsed(now, boot_) < c_.hallDebounceMs;
+    }
     eye_.update(now, hall);
     if (eye_.fault() != Fault::None) fail(eye_.fault());
     // MQ135 may be near a rail during heater warm-up. Diagnose it after

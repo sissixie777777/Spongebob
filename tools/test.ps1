@@ -1,3 +1,4 @@
+$ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $compiler = Join-Path $projectRoot '.tools/platformio/packages/toolchain-gccmingw32/bin/g++.exe'
 $env:PATH = (Split-Path -Parent $compiler) + ';' + $env:PATH

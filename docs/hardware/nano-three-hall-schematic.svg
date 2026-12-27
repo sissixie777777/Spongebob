@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1530" viewBox="0 0 2000 1530" role="img" aria-labelledby="title desc">
+<title id="title">Nano 三霍尔连续接线总图</title>
+<desc id="desc">所有电源、地及信号以连续导线连接；三霍尔分别接D2 D3 D4，MQ135接A0，舵机接D9，振动模块接D6。交叉不连接处以拱桥表示。</desc>
+<metadata id="electrical-routes">{&quot;revision&quot;: &quot;B&quot;, &quot;routes&quot;: [{&quot;net&quot;: &quot;BAT+&quot;, &quot;a&quot;: [100, 202], &quot;b&quot;: [100, 170]}, {&quot;net&quot;: &quot;BAT+&quot;, &quot;a&quot;: [100, 170], &quot;b&quot;: [280, 170]}, {&quot;net&quot;: &quot;BAT-&quot;, &quot;a&quot;: [100, 218], &quot;b&quot;: [100, 245]}, {&quot;net&quot;: &quot;BAT-&quot;, &quot;a&quot;: [100, 245], &quot;b&quot;: [280, 245]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [680, 170], &quot;b&quot;: [900, 170]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [680, 245], &quot;b&quot;: [900, 245]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [900, 170], &quot;b&quot;: [954, 170]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [900, 245], &quot;b&quot;: [954, 245]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1040, 170], &quot;b&quot;: [1094, 170]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1040, 245], &quot;b&quot;: [1094, 245]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [954, 170], &quot;b&quot;: [1040, 170]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [954, 245], &quot;b&quot;: [1040, 245]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1094, 170], &quot;b&quot;: [1870, 170]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1870, 170], &quot;b&quot;: [1870, 350]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1870, 350], &quot;b&quot;: [550, 350]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [550, 350], &quot;b&quot;: [550, 1350]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1094, 245], &quot;b&quot;: [1930, 245]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1930, 245], &quot;b&quot;: [1930, 1390]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1930, 1390], &quot;b&quot;: [620, 1390]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [620, 1390], &quot;b&quot;: [620, 405]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1175, 350], &quot;b&quot;: [1175, 480]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1175, 1330], &quot;b&quot;: [1175, 1390]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [550, 445], &quot;b&quot;: [577, 445]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [593, 445], &quot;b&quot;: [620, 445]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [620, 405], &quot;b&quot;: [892, 405]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [908, 405], &quot;b&quot;: [1175, 405]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [430, 520], &quot;b&quot;: [550, 520]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [430, 565], &quot;b&quot;: [620, 565]}, {&quot;net&quot;: &quot;AIR&quot;, &quot;a&quot;: [430, 610], &quot;b&quot;: [1010, 610]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [550, 690], &quot;b&quot;: [577, 690]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [593, 690], &quot;b&quot;: [620, 690]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [430, 765], &quot;b&quot;: [550, 765]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [430, 810], &quot;b&quot;: [620, 810]}, {&quot;net&quot;: &quot;OPEN&quot;, &quot;a&quot;: [430, 855], &quot;b&quot;: [1010, 855]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [550, 715], &quot;b&quot;: [820, 715]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [820, 715], &quot;b&quot;: [820, 760]}, {&quot;net&quot;: &quot;OPEN&quot;, &quot;a&quot;: [820, 815], &quot;b&quot;: [820, 855]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [550, 900], &quot;b&quot;: [577, 900]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [593, 900], &quot;b&quot;: [620, 900]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [430, 975], &quot;b&quot;: [550, 975]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [430, 1020], &quot;b&quot;: [620, 1020]}, {&quot;net&quot;: &quot;MID&quot;, &quot;a&quot;: [430, 1065], &quot;b&quot;: [1010, 1065]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [550, 925], &quot;b&quot;: [820, 925]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [820, 925], &quot;b&quot;: [820, 970]}, {&quot;net&quot;: &quot;MID&quot;, &quot;a&quot;: [820, 1025], &quot;b&quot;: [820, 1065]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [550, 1110], &quot;b&quot;: [577, 1110]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [593, 1110], &quot;b&quot;: [620, 1110]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [430, 1185], &quot;b&quot;: [550, 1185]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [430, 1230], &quot;b&quot;: [620, 1230]}, {&quot;net&quot;: &quot;CLOSE&quot;, &quot;a&quot;: [430, 1275], &quot;b&quot;: [1010, 1275]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [550, 1135], &quot;b&quot;: [820, 1135]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [820, 1135], &quot;b&quot;: [820, 1180]}, {&quot;net&quot;: &quot;CLOSE&quot;, &quot;a&quot;: [820, 1235], &quot;b&quot;: [820, 1275]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [550, 1320], &quot;b&quot;: [577, 1320]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [593, 1320], &quot;b&quot;: [620, 1320]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1770, 350], &quot;b&quot;: [1770, 500]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1460, 542], &quot;b&quot;: [1460, 430]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1460, 430], &quot;b&quot;: [1770, 430]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1540, 722], &quot;b&quot;: [1540, 430]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1770, 760], &quot;b&quot;: [1770, 830]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1460, 558], &quot;b&quot;: [1460, 830]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1460, 830], &quot;b&quot;: [1930, 830]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1540, 738], &quot;b&quot;: [1540, 830]}, {&quot;net&quot;: &quot;SERVO&quot;, &quot;a&quot;: [1350, 650], &quot;b&quot;: [1640, 650]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1600, 350], &quot;b&quot;: [1600, 960]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1600, 960], &quot;b&quot;: [1770, 960]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1770, 960], &quot;b&quot;: [1770, 1000]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1600, 960], &quot;b&quot;: [1540, 960]}, {&quot;net&quot;: &quot;5V&quot;, &quot;a&quot;: [1540, 960], &quot;b&quot;: [1540, 1092]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1540, 1108], &quot;b&quot;: [1540, 1250]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1540, 1250], &quot;b&quot;: [1930, 1250]}, {&quot;net&quot;: &quot;GND&quot;, &quot;a&quot;: [1770, 1190], &quot;b&quot;: [1770, 1250]}, {&quot;net&quot;: &quot;VIB&quot;, &quot;a&quot;: [1350, 1065], &quot;b&quot;: [1640, 1065]}], &quot;terminals&quot;: [{&quot;ref&quot;: &quot;U2&quot;, &quot;pin&quot;: &quot;B+&quot;, &quot;at&quot;: [280, 170], &quot;net&quot;: &quot;BAT+&quot;}, {&quot;ref&quot;: &quot;U2&quot;, &quot;pin&quot;: &quot;B-&quot;, &quot;at&quot;: [280, 245], &quot;net&quot;: &quot;BAT-&quot;}, {&quot;ref&quot;: &quot;U2&quot;, &quot;pin&quot;: &quot;5V OUT&quot;, &quot;at&quot;: [680, 170], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;U2&quot;, &quot;pin&quot;: &quot;GND OUT&quot;, &quot;at&quot;: [680, 245], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;J1&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [927, 170], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;J1&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [927, 245], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;J2&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [1067, 170], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;J2&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [1067, 245], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U1&quot;, &quot;pin&quot;: &quot;5V&quot;, &quot;at&quot;: [1175, 480], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;U1&quot;, &quot;pin&quot;: &quot;GND&quot;, &quot;at&quot;: [1175, 1330], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U1&quot;, &quot;pin&quot;: &quot;A0&quot;, &quot;at&quot;: [1010, 610], &quot;net&quot;: &quot;AIR&quot;}, {&quot;ref&quot;: &quot;U1&quot;, &quot;pin&quot;: &quot;D2&quot;, &quot;at&quot;: [1010, 855], &quot;net&quot;: &quot;OPEN&quot;}, {&quot;ref&quot;: &quot;U1&quot;, &quot;pin&quot;: &quot;D3&quot;, &quot;at&quot;: [1010, 1065], &quot;net&quot;: &quot;MID&quot;}, {&quot;ref&quot;: &quot;U1&quot;, &quot;pin&quot;: &quot;D4&quot;, &quot;at&quot;: [1010, 1275], &quot;net&quot;: &quot;CLOSE&quot;}, {&quot;ref&quot;: &quot;U1&quot;, &quot;pin&quot;: &quot;D9&quot;, &quot;at&quot;: [1350, 650], &quot;net&quot;: &quot;SERVO&quot;}, {&quot;ref&quot;: &quot;U1&quot;, &quot;pin&quot;: &quot;D6&quot;, &quot;at&quot;: [1350, 1065], &quot;net&quot;: &quot;VIB&quot;}, {&quot;ref&quot;: &quot;C2&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [577, 445], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;C2&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [593, 445], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;C6&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [892, 405], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;C6&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [908, 405], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;U6&quot;, &quot;pin&quot;: &quot;VCC&quot;, &quot;at&quot;: [430, 520], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;U6&quot;, &quot;pin&quot;: &quot;GND&quot;, &quot;at&quot;: [430, 565], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U6&quot;, &quot;pin&quot;: &quot;AO&quot;, &quot;at&quot;: [430, 610], &quot;net&quot;: &quot;AIR&quot;}, {&quot;ref&quot;: &quot;C7&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [577, 690], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;C7&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [593, 690], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U3&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [430, 765], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;U3&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [430, 810], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U3&quot;, &quot;pin&quot;: &quot;3&quot;, &quot;at&quot;: [430, 855], &quot;net&quot;: &quot;OPEN&quot;}, {&quot;ref&quot;: &quot;R1&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [820, 760], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;R1&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [820, 815], &quot;net&quot;: &quot;OPEN&quot;}, {&quot;ref&quot;: &quot;C3&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [577, 900], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;C3&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [593, 900], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U4&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [430, 975], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;U4&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [430, 1020], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U4&quot;, &quot;pin&quot;: &quot;3&quot;, &quot;at&quot;: [430, 1065], &quot;net&quot;: &quot;MID&quot;}, {&quot;ref&quot;: &quot;R2&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [820, 970], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;R2&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [820, 1025], &quot;net&quot;: &quot;MID&quot;}, {&quot;ref&quot;: &quot;C4&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [577, 1110], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;C4&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [593, 1110], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U5&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [430, 1185], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;U5&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [430, 1230], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U5&quot;, &quot;pin&quot;: &quot;3&quot;, &quot;at&quot;: [430, 1275], &quot;net&quot;: &quot;CLOSE&quot;}, {&quot;ref&quot;: &quot;R3&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [820, 1180], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;R3&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [820, 1235], &quot;net&quot;: &quot;CLOSE&quot;}, {&quot;ref&quot;: &quot;C5&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [577, 1320], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;C5&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [593, 1320], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;C1&quot;, &quot;pin&quot;: &quot;+&quot;, &quot;at&quot;: [1460, 542], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;C1&quot;, &quot;pin&quot;: &quot;-&quot;, &quot;at&quot;: [1460, 558], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;C8&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [1540, 722], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;C8&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [1540, 738], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U7&quot;, &quot;pin&quot;: &quot;VCC&quot;, &quot;at&quot;: [1770, 500], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;U7&quot;, &quot;pin&quot;: &quot;GND&quot;, &quot;at&quot;: [1770, 760], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U7&quot;, &quot;pin&quot;: &quot;SIG&quot;, &quot;at&quot;: [1640, 650], &quot;net&quot;: &quot;SERVO&quot;}, {&quot;ref&quot;: &quot;C9&quot;, &quot;pin&quot;: &quot;1&quot;, &quot;at&quot;: [1540, 1092], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;C9&quot;, &quot;pin&quot;: &quot;2&quot;, &quot;at&quot;: [1540, 1108], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U8&quot;, &quot;pin&quot;: &quot;VCC&quot;, &quot;at&quot;: [1770, 1000], &quot;net&quot;: &quot;5V&quot;}, {&quot;ref&quot;: &quot;U8&quot;, &quot;pin&quot;: &quot;GND&quot;, &quot;at&quot;: [1770, 1190], &quot;net&quot;: &quot;GND&quot;}, {&quot;ref&quot;: &quot;U8&quot;, &quot;pin&quot;: &quot;S&quot;, &quot;at&quot;: [1640, 1065], &quot;net&quot;: &quot;VIB&quot;}], &quot;bridge_count&quot;: 21}</metadata>
+<rect width="2000" height="1530" fill="white"/>
+<rect x="18" y="18" width="1964" height="1494" fill="none" stroke="#1c2933" stroke-width="1.5"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, Segoe UI, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 100,202 L 100,170" data-net="BAT+" fill="none" stroke="#d63232" stroke-width="3.6"/>
+<path d="M 100,170 L 280,170" data-net="BAT+" fill="none" stroke="#d63232" stroke-width="3.6"/>
+<path d="M 100,218 L 100,245" data-net="BAT-" fill="none" stroke="#26343f" stroke-width="3.6"/>
+<path d="M 100,245 L 280,245" data-net="BAT-" fill="none" stroke="#26343f" stroke-width="3.6"/>
+<path d="M 680,170 L 900,170" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 680,245 L 900,245" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 900,170 L 954,170" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 900,245 L 954,245" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1040,170 L 1094,170" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1040,245 L 1094,245" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 954,170 L 1040,170" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 954,245 L 1040,245" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1094,170 L 1870,170" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1870,170 L 1870,350" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1870,350 L 550,350" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 550,350 L 550,1350" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1094,245 L 1861,245 C 1861,230 1879,230 1879,245 L 1930,245" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1930,245 L 1930,1390" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1930,1390 L 620,1390" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 620,1390 L 620,405" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1175,350 L 1175,480" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1175,1330 L 1175,1390" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 550,445 L 577,445" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 593,445 L 620,445" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 620,405 L 892,405" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 908,405 L 1175,405" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 430,520 L 550,520" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 430,565 L 541,565 C 541,550 559,550 559,565 L 620,565" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 430,610 L 541,610 C 541,595 559,595 559,610 L 611,610 C 611,595 629,595 629,610 L 1010,610" data-net="AIR" fill="none" stroke="#008965" stroke-width="3.6"/>
+<path d="M 550,690 L 577,690" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 593,690 L 620,690" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 430,765 L 550,765" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 430,810 L 541,810 C 541,795 559,795 559,810 L 620,810" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 430,855 L 541,855 C 541,840 559,840 559,855 L 611,855 C 611,840 629,840 629,855 L 1010,855" data-net="OPEN" fill="none" stroke="#0877be" stroke-width="3.6"/>
+<path d="M 550,715 L 611,715 C 611,700 629,700 629,715 L 820,715" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 820,715 L 820,760" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 820,815 L 820,855" data-net="OPEN" fill="none" stroke="#0877be" stroke-width="3.6"/>
+<path d="M 550,900 L 577,900" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 593,900 L 620,900" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 430,975 L 550,975" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 430,1020 L 541,1020 C 541,1005 559,1005 559,1020 L 620,1020" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 430,1065 L 541,1065 C 541,1050 559,1050 559,1065 L 611,1065 C 611,1050 629,1050 629,1065 L 1010,1065" data-net="MID" fill="none" stroke="#9d6b08" stroke-width="3.6"/>
+<path d="M 550,925 L 611,925 C 611,910 629,910 629,925 L 820,925" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 820,925 L 820,970" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 820,1025 L 820,1065" data-net="MID" fill="none" stroke="#9d6b08" stroke-width="3.6"/>
+<path d="M 550,1110 L 577,1110" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 593,1110 L 620,1110" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 430,1185 L 550,1185" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 430,1230 L 541,1230 C 541,1215 559,1215 559,1230 L 620,1230" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 430,1275 L 541,1275 C 541,1260 559,1260 559,1275 L 611,1275 C 611,1260 629,1260 629,1275 L 1010,1275" data-net="CLOSE" fill="none" stroke="#8652b1" stroke-width="3.6"/>
+<path d="M 550,1135 L 611,1135 C 611,1120 629,1120 629,1135 L 820,1135" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 820,1135 L 820,1180" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 820,1235 L 820,1275" data-net="CLOSE" fill="none" stroke="#8652b1" stroke-width="3.6"/>
+<path d="M 550,1320 L 577,1320" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 593,1320 L 620,1320" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1770,350 L 1770,500" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1460,542 L 1460,430" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1460,430 L 1770,430" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1540,722 L 1540,430" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1770,760 L 1770,830" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1460,558 L 1460,830" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1460,830 L 1591,830 C 1591,815 1609,815 1609,830 L 1930,830" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1540,738 L 1540,830" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1350,650 L 1451,650 C 1451,635 1469,635 1469,650 L 1531,650 C 1531,635 1549,635 1549,650 L 1591,650 C 1591,635 1609,635 1609,650 L 1640,650" data-net="SERVO" fill="none" stroke="#dc6b11" stroke-width="3.6"/>
+<path d="M 1600,350 L 1600,960" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1600,960 L 1770,960" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1770,960 L 1770,1000" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1600,960 L 1540,960" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1540,960 L 1540,1092" data-net="5V" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1540,1108 L 1540,1250" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1540,1250 L 1930,1250" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1770,1190 L 1770,1250" data-net="GND" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1350,1065 L 1531,1065 C 1531,1050 1549,1050 1549,1065 L 1640,1065" data-net="VIB" fill="none" stroke="#c63282" stroke-width="3.6"/>
+<path d="M 1861,245 C 1861,230 1879,230 1879,245" fill="none" stroke="white" stroke-width="11.5"/>
+<path d="M 1861,245 C 1861,230 1879,230 1879,245" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 541,565 C 541,550 559,550 559,565" fill="none" stroke="white" stroke-width="11.5"/>
+<path d="M 541,565 C 541,550 559,550 559,565" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 541,610 C 541,595 559,595 559,610" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 541,610 C 541,595 559,595 559,610" fill="none" stroke="#008965" stroke-width="3.6"/>
+<path d="M 611,610 C 611,595 629,595 629,610" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 611,610 C 611,595 629,595 629,610" fill="none" stroke="#008965" stroke-width="3.6"/>
+<path d="M 541,810 C 541,795 559,795 559,810" fill="none" stroke="white" stroke-width="11.5"/>
+<path d="M 541,810 C 541,795 559,795 559,810" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 541,855 C 541,840 559,840 559,855" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 541,855 C 541,840 559,840 559,855" fill="none" stroke="#0877be" stroke-width="3.6"/>
+<path d="M 611,855 C 611,840 629,840 629,855" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 611,855 C 611,840 629,840 629,855" fill="none" stroke="#0877be" stroke-width="3.6"/>
+<path d="M 611,715 C 611,700 629,700 629,715" fill="none" stroke="white" stroke-width="11.5"/>
+<path d="M 611,715 C 611,700 629,700 629,715" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 541,1020 C 541,1005 559,1005 559,1020" fill="none" stroke="white" stroke-width="11.5"/>
+<path d="M 541,1020 C 541,1005 559,1005 559,1020" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 541,1065 C 541,1050 559,1050 559,1065" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 541,1065 C 541,1050 559,1050 559,1065" fill="none" stroke="#9d6b08" stroke-width="3.6"/>
+<path d="M 611,1065 C 611,1050 629,1050 629,1065" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 611,1065 C 611,1050 629,1050 629,1065" fill="none" stroke="#9d6b08" stroke-width="3.6"/>
+<path d="M 611,925 C 611,910 629,910 629,925" fill="none" stroke="white" stroke-width="11.5"/>
+<path d="M 611,925 C 611,910 629,910 629,925" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 541,1230 C 541,1215 559,1215 559,1230" fill="none" stroke="white" stroke-width="11.5"/>
+<path d="M 541,1230 C 541,1215 559,1215 559,1230" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 541,1275 C 541,1260 559,1260 559,1275" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 541,1275 C 541,1260 559,1260 559,1275" fill="none" stroke="#8652b1" stroke-width="3.6"/>
+<path d="M 611,1275 C 611,1260 629,1260 629,1275" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 611,1275 C 611,1260 629,1260 629,1275" fill="none" stroke="#8652b1" stroke-width="3.6"/>
+<path d="M 611,1135 C 611,1120 629,1120 629,1135" fill="none" stroke="white" stroke-width="11.5"/>
+<path d="M 611,1135 C 611,1120 629,1120 629,1135" fill="none" stroke="#d63232" stroke-width="4.5"/>
+<path d="M 1591,830 C 1591,815 1609,815 1609,830" fill="none" stroke="white" stroke-width="11.5"/>
+<path d="M 1591,830 C 1591,815 1609,815 1609,830" fill="none" stroke="#26343f" stroke-width="4.5"/>
+<path d="M 1451,650 C 1451,635 1469,635 1469,650" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 1451,650 C 1451,635 1469,635 1469,650" fill="none" stroke="#dc6b11" stroke-width="3.6"/>
+<path d="M 1531,650 C 1531,635 1549,635 1549,650" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 1531,650 C 1531,635 1549,635 1549,650" fill="none" stroke="#dc6b11" stroke-width="3.6"/>
+<path d="M 1591,650 C 1591,635 1609,635 1609,650" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 1591,650 C 1591,635 1609,635 1609,650" fill="none" stroke="#dc6b11" stroke-width="3.6"/>
+<path d="M 1531,1065 C 1531,1050 1549,1050 1549,1065" fill="none" stroke="white" stroke-width="10.6"/>
+<path d="M 1531,1065 C 1531,1050 1549,1050 1549,1065" fill="none" stroke="#c63282" stroke-width="3.6"/>
+<circle cx="550" cy="445" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="520" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="690" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="715" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="765" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="900" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="925" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="975" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="1110" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="1135" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="1185" r="5.2" fill="#d63232"/>
+<circle cx="550" cy="1320" r="5.2" fill="#d63232"/>
+<circle cx="1175" cy="350" r="5.2" fill="#d63232"/>
+<circle cx="1175" cy="405" r="5.2" fill="#d63232"/>
+<circle cx="1540" cy="430" r="5.2" fill="#d63232"/>
+<circle cx="1600" cy="350" r="5.2" fill="#d63232"/>
+<circle cx="1600" cy="430" r="5.2" fill="#d63232"/>
+<circle cx="1600" cy="960" r="5.2" fill="#d63232"/>
+<circle cx="1770" cy="350" r="5.2" fill="#d63232"/>
+<circle cx="1770" cy="430" r="5.2" fill="#d63232"/>
+<circle cx="820" cy="1275" r="5.2" fill="#8652b1"/>
+<circle cx="620" cy="445" r="5.2" fill="#26343f"/>
+<circle cx="620" cy="565" r="5.2" fill="#26343f"/>
+<circle cx="620" cy="690" r="5.2" fill="#26343f"/>
+<circle cx="620" cy="810" r="5.2" fill="#26343f"/>
+<circle cx="620" cy="900" r="5.2" fill="#26343f"/>
+<circle cx="620" cy="1020" r="5.2" fill="#26343f"/>
+<circle cx="620" cy="1110" r="5.2" fill="#26343f"/>
+<circle cx="620" cy="1230" r="5.2" fill="#26343f"/>
+<circle cx="620" cy="1320" r="5.2" fill="#26343f"/>
+<circle cx="1175" cy="1390" r="5.2" fill="#26343f"/>
+<circle cx="1540" cy="830" r="5.2" fill="#26343f"/>
+<circle cx="1770" cy="830" r="5.2" fill="#26343f"/>
+<circle cx="1770" cy="1250" r="5.2" fill="#26343f"/>
+<circle cx="1930" cy="830" r="5.2" fill="#26343f"/>
+<circle cx="1930" cy="1250" r="5.2" fill="#26343f"/>
+<circle cx="820" cy="1065" r="5.2" fill="#9d6b08"/>
+<circle cx="820" cy="855" r="5.2" fill="#0877be"/>
+<line x1="25" y1="82" x2="1975" y2="82" stroke="#9aa9b4" stroke-width="1.3"/>
+<line x1="77" y1="202" x2="123" y2="202" stroke="#1c2933" stroke-width="3.5"/>
+<line x1="87" y1="218" x2="113" y2="218" stroke="#1c2933" stroke-width="3.5"/>
+<rect x="280" y="125" width="400" height="170" fill="#f6f9fb" stroke="#1c2933" stroke-width="2"/>
+<line x1="750" y1="170" x2="802" y2="170" stroke="#1c2933" stroke-width="3.5"/>
+<circle cx="750" cy="170" r="5" fill="white" stroke="#1c2933" stroke-width="2"/>
+<circle cx="802" cy="170" r="5" fill="white" stroke="#1c2933" stroke-width="2"/>
+<rect x="900" y="145" width="54" height="125" fill="none" stroke="#1c2933" stroke-width="2"/>
+<rect x="1040" y="145" width="54" height="125" fill="none" stroke="#1c2933" stroke-width="2"/>
+<rect x="1010" y="480" width="340" height="850" fill="#f6f9fb" stroke="#1c2933" stroke-width="2"/>
+<line x1="577" y1="432" x2="577" y2="458" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="593" y1="432" x2="593" y2="458" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="892" y1="392" x2="892" y2="418" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="908" y1="392" x2="908" y2="418" stroke="#1c2933" stroke-width="2.6"/>
+<rect x="110" y="490" width="320" height="180" fill="#f6f9fb" stroke="#1c2933" stroke-width="2"/>
+<line x1="430" y1="650" x2="470" y2="650" stroke="#1c2933" stroke-width="2.5"/>
+<line x1="465" y1="645" x2="475" y2="655" stroke="#1c2933" stroke-width="2"/>
+<line x1="465" y1="655" x2="475" y2="645" stroke="#1c2933" stroke-width="2"/>
+<line x1="577" y1="677" x2="577" y2="703" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="593" y1="677" x2="593" y2="703" stroke="#1c2933" stroke-width="2.6"/>
+<rect x="110" y="735" width="320" height="145" fill="#f6f9fb" stroke="#1c2933" stroke-width="2"/>
+<rect x="812" y="760" width="16" height="55" fill="white" stroke="#1c2933" stroke-width="2"/>
+<line x1="577" y1="887" x2="577" y2="913" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="593" y1="887" x2="593" y2="913" stroke="#1c2933" stroke-width="2.6"/>
+<rect x="110" y="945" width="320" height="145" fill="#f6f9fb" stroke="#1c2933" stroke-width="2"/>
+<rect x="812" y="970" width="16" height="55" fill="white" stroke="#1c2933" stroke-width="2"/>
+<line x1="577" y1="1097" x2="577" y2="1123" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="593" y1="1097" x2="593" y2="1123" stroke="#1c2933" stroke-width="2.6"/>
+<rect x="110" y="1155" width="320" height="145" fill="#f6f9fb" stroke="#1c2933" stroke-width="2"/>
+<rect x="812" y="1180" width="16" height="55" fill="white" stroke="#1c2933" stroke-width="2"/>
+<line x1="577" y1="1307" x2="577" y2="1333" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="593" y1="1307" x2="593" y2="1333" stroke="#1c2933" stroke-width="2.6"/>
+<rect x="1640" y="500" width="220" height="260" fill="#f6f9fb" stroke="#1c2933" stroke-width="2"/>
+<line x1="1447" y1="542" x2="1473" y2="542" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="1447" y1="558" x2="1473" y2="558" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="1527" y1="722" x2="1553" y2="722" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="1527" y1="738" x2="1553" y2="738" stroke="#1c2933" stroke-width="2.6"/>
+<rect x="1640" y="1000" width="220" height="190" fill="#f6f9fb" stroke="#1c2933" stroke-width="2"/>
+<line x1="1527" y1="1092" x2="1553" y2="1092" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="1527" y1="1108" x2="1553" y2="1108" stroke="#1c2933" stroke-width="2.6"/>
+<line x1="30" y1="1415" x2="1970" y2="1415" stroke="#9aa9b4" stroke-width="1.2"/>
+<text x="40" y="57" font-size="36" fill="#1c2933" text-anchor="start" font-weight="700">三霍尔接线总图</text>
+<text x="1960" y="55" font-size="24" fill="#536371" text-anchor="end" font-weight="400">Nano · MQ135 · A1104 × 3 · SG90 · DFR0440</text>
+<text x="100" y="149" font-size="25" fill="#1c2933" text-anchor="middle" font-weight="700">B1</text>
+<text x="138" y="200" font-size="25" fill="#1c2933" text-anchor="start" font-weight="700">+</text>
+<text x="100" y="291" font-size="23" fill="#1c2933" text-anchor="middle" font-weight="400">18650 / 1S</text>
+<text x="100" y="320" font-size="21" fill="#536371" text-anchor="middle" font-weight="400">3.7V 标称</text>
+<text x="480" y="209" font-size="25" fill="#1c2933" text-anchor="middle" font-weight="700">U2  充电 / 保护 / 升压</text>
+<text x="480" y="269" font-size="22" fill="#1c2933" text-anchor="middle" font-weight="400">1S · 自带 USB-C 充电口</text>
+<text x="300" y="162" font-size="22" fill="#1c2933" text-anchor="start" font-weight="400">B+</text>
+<text x="300" y="237" font-size="22" fill="#1c2933" text-anchor="start" font-weight="400">B−</text>
+<text x="660" y="162" font-size="22" fill="#1c2933" text-anchor="end" font-weight="400">5V OUT</text>
+<text x="660" y="237" font-size="22" fill="#1c2933" text-anchor="end" font-weight="400">GND OUT</text>
+<text x="480" y="324" font-size="20" fill="#9b4228" text-anchor="middle" font-weight="400">型号及持续 / 峰值输出待确认</text>
+<text x="776" y="128" font-size="24" fill="#1c2933" text-anchor="middle" font-weight="700">SW1</text>
+<text x="776" y="207" font-size="18" fill="#536371" text-anchor="middle" font-weight="400">开关 · ON 示意</text>
+<text x="927" y="124" font-size="24" fill="#1c2933" text-anchor="middle" font-weight="700">J1</text>
+<text x="927" y="301" font-size="20" fill="#536371" text-anchor="middle" font-weight="400">背包端</text>
+<text x="927" y="161" font-size="20" fill="#1c2933" text-anchor="middle" font-weight="400">1</text>
+<text x="927" y="236" font-size="20" fill="#1c2933" text-anchor="middle" font-weight="400">2</text>
+<text x="1067" y="124" font-size="24" fill="#1c2933" text-anchor="middle" font-weight="700">J2</text>
+<text x="1067" y="301" font-size="20" fill="#536371" text-anchor="middle" font-weight="400">主体端</text>
+<text x="1067" y="161" font-size="20" fill="#1c2933" text-anchor="middle" font-weight="400">1</text>
+<text x="1067" y="236" font-size="20" fill="#1c2933" text-anchor="middle" font-weight="400">2</text>
+<text x="997" y="218" font-size="17" fill="#536371" text-anchor="middle" font-weight="400">2芯线缆</text>
+<text x="715" y="336" font-size="24" fill="#d63232" text-anchor="start" font-weight="700">5V 电源母线</text>
+<text x="643" y="393" font-size="21" fill="#26343f" text-anchor="start" font-weight="700">GND</text>
+<text x="1910" y="1375" font-size="22" fill="#26343f" text-anchor="end" font-weight="700">GND 公共回线</text>
+<text x="1180" y="791" font-size="28" fill="#1c2933" text-anchor="middle" font-weight="700">U1</text>
+<text x="1180" y="837" font-size="31" fill="#1c2933" text-anchor="middle" font-weight="700">Arduino</text>
+<text x="1180" y="879" font-size="31" fill="#1c2933" text-anchor="middle" font-weight="700">Nano V3</text>
+<text x="1180" y="922" font-size="25" fill="#1c2933" text-anchor="middle" font-weight="400">ATmega328P</text>
+<text x="1180" y="958" font-size="24" fill="#1c2933" text-anchor="middle" font-weight="400">5V 逻辑</text>
+<text x="1180" y="1118" font-size="23" fill="#536371" text-anchor="middle" font-weight="400">未用引脚留空</text>
+<text x="1180" y="1150" font-size="21" fill="#536371" text-anchor="middle" font-weight="400">AREF / VIN / RESET</text>
+<text x="1180" y="1182" font-size="21" fill="#536371" text-anchor="middle" font-weight="400">外部不连接</text>
+<text x="1180" y="1242" font-size="20" fill="#536371" text-anchor="middle" font-weight="400">符号位置不代表</text>
+<text x="1180" y="1271" font-size="20" fill="#536371" text-anchor="middle" font-weight="400">实物引脚排列</text>
+<text x="1192" y="469" font-size="23" fill="#d63232" text-anchor="start" font-weight="400">5V</text>
+<text x="1192" y="1360" font-size="23" fill="#1c2933" text-anchor="start" font-weight="400">GND</text>
+<text x="1030" y="618" font-size="25" fill="#1c2933" text-anchor="start" font-weight="400">A0</text>
+<text x="1030" y="863" font-size="25" fill="#1c2933" text-anchor="start" font-weight="400">D2</text>
+<text x="1030" y="1073" font-size="25" fill="#1c2933" text-anchor="start" font-weight="400">D3</text>
+<text x="1030" y="1283" font-size="25" fill="#1c2933" text-anchor="start" font-weight="400">D4</text>
+<text x="1330" y="658" font-size="25" fill="#1c2933" text-anchor="end" font-weight="400">D9</text>
+<text x="1330" y="1073" font-size="25" fill="#1c2933" text-anchor="end" font-weight="400">D6</text>
+<text x="655" y="452" font-size="20" fill="#1c2933" text-anchor="start" font-weight="400">C2  100nF</text>
+<text x="900" y="435" font-size="20" fill="#1c2933" text-anchor="middle" font-weight="400">C6 100nF · 靠近 Nano</text>
+<text x="240" y="542" font-size="25" fill="#1c2933" text-anchor="middle" font-weight="700">U6</text>
+<text x="240" y="580" font-size="29" fill="#1c2933" text-anchor="middle" font-weight="700">MQ135</text>
+<text x="240" y="618" font-size="23" fill="#1c2933" text-anchor="middle" font-weight="400">5V 模块</text>
+<text x="412" y="511" font-size="21" fill="#1c2933" text-anchor="end" font-weight="400">VCC</text>
+<text x="412" y="556" font-size="21" fill="#1c2933" text-anchor="end" font-weight="400">GND</text>
+<text x="412" y="601" font-size="21" fill="#1c2933" text-anchor="end" font-weight="400">AO</text>
+<text x="412" y="641" font-size="21" fill="#1c2933" text-anchor="end" font-weight="400">DO</text>
+<text x="486" y="656" font-size="18" fill="#536371" text-anchor="start" font-weight="400">NC</text>
+<text x="830" y="594" font-size="22" fill="#008965" text-anchor="middle" font-weight="400">空气模拟信号</text>
+<text x="655" y="697" font-size="20" fill="#1c2933" text-anchor="start" font-weight="400">C7  100nF</text>
+<text x="235" y="790" font-size="25" fill="#1c2933" text-anchor="middle" font-weight="700">U3 · H1 全开</text>
+<text x="235" y="826" font-size="23" fill="#1c2933" text-anchor="middle" font-weight="400">A1104-UA</text>
+<text x="412" y="757" font-size="20" fill="#1c2933" text-anchor="end" font-weight="400">1 VCC</text>
+<text x="412" y="802" font-size="20" fill="#1c2933" text-anchor="end" font-weight="400">2 GND</text>
+<text x="412" y="847" font-size="20" fill="#1c2933" text-anchor="end" font-weight="400">3 OUT</text>
+<text x="930" y="838" font-size="22" fill="#0877be" text-anchor="middle" font-weight="400">全开信号</text>
+<text x="846" y="778" font-size="22" fill="#1c2933" text-anchor="start" font-weight="700">R1</text>
+<text x="846" y="807" font-size="22" fill="#1c2933" text-anchor="start" font-weight="400">10kΩ</text>
+<text x="655" y="907" font-size="20" fill="#1c2933" text-anchor="start" font-weight="400">C3  100nF</text>
+<text x="235" y="1000" font-size="25" fill="#1c2933" text-anchor="middle" font-weight="700">U4 · H2 半闭</text>
+<text x="235" y="1036" font-size="23" fill="#1c2933" text-anchor="middle" font-weight="400">A1104-UA</text>
+<text x="412" y="967" font-size="20" fill="#1c2933" text-anchor="end" font-weight="400">1 VCC</text>
+<text x="412" y="1012" font-size="20" fill="#1c2933" text-anchor="end" font-weight="400">2 GND</text>
+<text x="412" y="1057" font-size="20" fill="#1c2933" text-anchor="end" font-weight="400">3 OUT</text>
+<text x="930" y="1048" font-size="22" fill="#9d6b08" text-anchor="middle" font-weight="400">半闭信号</text>
+<text x="846" y="988" font-size="22" fill="#1c2933" text-anchor="start" font-weight="700">R2</text>
+<text x="846" y="1017" font-size="22" fill="#1c2933" text-anchor="start" font-weight="400">10kΩ</text>
+<text x="655" y="1117" font-size="20" fill="#1c2933" text-anchor="start" font-weight="400">C4  100nF</text>
+<text x="235" y="1210" font-size="25" fill="#1c2933" text-anchor="middle" font-weight="700">U5 · H3 全闭</text>
+<text x="235" y="1246" font-size="23" fill="#1c2933" text-anchor="middle" font-weight="400">A1104-UA</text>
+<text x="412" y="1177" font-size="20" fill="#1c2933" text-anchor="end" font-weight="400">1 VCC</text>
+<text x="412" y="1222" font-size="20" fill="#1c2933" text-anchor="end" font-weight="400">2 GND</text>
+<text x="412" y="1267" font-size="20" fill="#1c2933" text-anchor="end" font-weight="400">3 OUT</text>
+<text x="930" y="1258" font-size="22" fill="#8652b1" text-anchor="middle" font-weight="400">全闭信号</text>
+<text x="846" y="1198" font-size="22" fill="#1c2933" text-anchor="start" font-weight="700">R3</text>
+<text x="846" y="1227" font-size="22" fill="#1c2933" text-anchor="start" font-weight="400">10kΩ</text>
+<text x="655" y="1327" font-size="20" fill="#1c2933" text-anchor="start" font-weight="400">C5  100nF</text>
+<text x="1750" y="568" font-size="26" fill="#1c2933" text-anchor="middle" font-weight="700">U7 · SG90</text>
+<text x="1750" y="610" font-size="25" fill="#1c2933" text-anchor="middle" font-weight="400">眼睑舵机</text>
+<text x="1750" y="708" font-size="25" fill="#1c2933" text-anchor="middle" font-weight="400">5V</text>
+<text x="1655" y="642" font-size="21" fill="#1c2933" text-anchor="start" font-weight="400">SIG</text>
+<text x="1795" y="491" font-size="21" fill="#1c2933" text-anchor="start" font-weight="400">VCC</text>
+<text x="1795" y="786" font-size="21" fill="#1c2933" text-anchor="start" font-weight="400">GND</text>
+<text x="1370" y="633" font-size="18" fill="#dc6b11" text-anchor="start" font-weight="400">控制脉冲</text>
+<text x="1480" y="535" font-size="24" fill="#1c2933" text-anchor="start" font-weight="700">+</text>
+<text x="1440" y="549" font-size="19" fill="#1c2933" text-anchor="end" font-weight="700">C1</text>
+<text x="1440" y="576" font-size="19" fill="#1c2933" text-anchor="end" font-weight="400">1000µF</text>
+<text x="1440" y="603" font-size="19" fill="#1c2933" text-anchor="end" font-weight="400">≥10V</text>
+<text x="1524" y="727" font-size="18" fill="#1c2933" text-anchor="end" font-weight="700">C8</text>
+<text x="1524" y="754" font-size="18" fill="#1c2933" text-anchor="end" font-weight="400">100nF</text>
+<text x="1750" y="1094" font-size="26" fill="#1c2933" text-anchor="middle" font-weight="700">U8</text>
+<text x="1750" y="1130" font-size="27" fill="#1c2933" text-anchor="middle" font-weight="700">DFR0440</text>
+<text x="1750" y="1166" font-size="21" fill="#1c2933" text-anchor="middle" font-weight="400">带驱动振动模块</text>
+<text x="1655" y="1057" font-size="21" fill="#1c2933" text-anchor="start" font-weight="400">S</text>
+<text x="1795" y="992" font-size="21" fill="#1c2933" text-anchor="start" font-weight="400">VCC</text>
+<text x="1795" y="1215" font-size="21" fill="#1c2933" text-anchor="start" font-weight="400">GND</text>
+<text x="1368" y="1047" font-size="20" fill="#c63282" text-anchor="start" font-weight="400">高电平启动</text>
+<text x="1560" y="1097" font-size="20" fill="#1c2933" text-anchor="start" font-weight="700">C9</text>
+<text x="1560" y="1124" font-size="20" fill="#1c2933" text-anchor="start" font-weight="400">100nF</text>
+<text x="40" y="1448" font-size="22" fill="#1c2933" text-anchor="start" font-weight="400">读图：红线=5V，黑线=GND，彩色线=信号；实心点表示连接，拱桥跨线不连接。每条线路均可连续追踪。</text>
+<text x="40" y="1480" font-size="21" fill="#536371" text-anchor="start" font-weight="400">装配：H1→H2→H3 沿闭眼方向；局部 100nF 为去耦建议。电源选型、USB 并用及实机负载仍待确认。</text>
+<text x="40" y="1508" font-size="19" fill="#536371" text-anchor="start" font-weight="400">模块级功能接线图；按实物丝印确认端子，B− 与 GND OUT 不另加跨接线。</text>
+<text x="1960" y="1508" font-size="18" fill="#536371" text-anchor="end" font-weight="400">DS-NANO-3H-001 · REV B · 2026-11-09</text>
+</g></svg>
